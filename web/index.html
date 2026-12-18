@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Reels Factory</title>
+<style>
+@font-face{font-family:Noto;src:url("/font.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#101716;--panel:#172120;--edge:#30403b;--ink:#edf6f2;--sub:#a8bcb4;--mint:#a2f3c9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#20362e 0%,var(--bg) 52%);color:var(--ink);font:15px/1.65 Noto,"Leelawadee UI",sans-serif;min-height:100vh}
+main{width:min(1120px,calc(100% - 36px));margin:auto;padding:34px 0 55px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:26px;border-bottom:1px solid var(--edge);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:.06em}.mark{background:var(--mint);color:#142920;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;font-weight:900}
+.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{padding:3px 10px;border:1px solid var(--edge);border-radius:40px;color:var(--sub);font-size:12px}
+.intro{margin:32px 0 24px}.eyebrow{color:var(--mint);font-size:12px;letter-spacing:.19em;font-weight:800}
+h1{font-size:clamp(35px,6vw,61px);line-height:1.16;margin:7px 0 10px;letter-spacing:-.04em}h2{font-size:20px;margin:0 0 13px}p{margin:0 0 10px}.muted,small{color:var(--sub)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,1.2fr);gap:18px;align-items:start}.stack{display:grid;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--edge);border-radius:19px;padding:20px}
+label{display:block;margin-bottom:7px;font-weight:650}input,button,a.btn{font:inherit;border-radius:10px}input{display:block;width:100%;color:var(--ink);background:#101917;border:1px solid #44594f;padding:12px}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.hint{margin:6px 0 13px}.action,button,a.btn{cursor:pointer;padding:8px 13px;border:1px solid var(--edge);background:#23332d;color:var(--ink);text-decoration:none}.primary{background:var(--mint);color:#143326;font-weight:800;border-color:transparent;width:100%}button:disabled{opacity:.55;cursor:wait}
+#form-error,.warn{color:#ffd19e}#form-error:empty{display:none}#form-error{margin-top:9px}
+ol.history{list-style:none;padding:0;margin:0;display:grid;gap:8px}.history button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#14201b}.history button[aria-pressed=true]{border-color:#79bd9c}.history button span{overflow-wrap:anywhere}.history small{white-space:nowrap}
+#more{margin-top:10px}#empty{min-height:330px;border:1px dashed #3f564c;border-radius:13px;display:grid;place-content:center;text-align:center;padding:24px;color:var(--sub)}
+[hidden]{display:none!important}progress{display:block;width:100%;accent-color:var(--mint);margin:10px 0;height:10px}.track{color:var(--mint);font-weight:650}.status{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:0}
+#title{font-size:22px;font-weight:800;overflow-wrap:anywhere}#warnings{margin-top:8px}video{display:block;background:#0c1110;max-height:525px;width:100%;border-radius:14px;margin:13px auto;aspect-ratio:9/16}
+.links{display:flex;gap:7px;flex-wrap:wrap}.links a{font-size:13px}.links a:first-child{background:var(--mint);color:#143326;font-weight:750}
+details{margin-top:15px;color:var(--sub)}summary{cursor:pointer;color:var(--ink)}li{padding:3px 0}footer{color:var(--sub);font-size:12px;margin-top:20px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}#preview{grid-row:2}main{padding-top:20px}.intro{margin-top:23px}#empty{min-height:180px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><span class="mark" aria-hidden="true">▶</span> AI REELS FACTORY</div><div class="pills"><span class="pill" id="gemini">กำลังตรวจ Gemini</span><span class="pill" id="voice">กำลังตรวจเสียงพากย์</span></div></header>
+<div class="intro"><div class="eyebrow">LOCAL PRODUCTION STUDIO</div><h1>จากหัวข้อสู่คลิปสั้น</h1><p class="muted">สร้างคลิปภาษาไทยพร้อมกราฟิกและซับ • 1080 × 1920 • 30–45 วินาที</p></div>
+<div class="grid">
+<div class="stack">
+<section class="panel"><h2>สร้างงานใหม่</h2>
+<form id="form"><label for="topic">หัวข้อคลิป</label><input id="topic" name="topic" maxlength="62" minlength="2" required placeholder="เช่น จัดโต๊ะทำงานให้มีสมาธิ" aria-describedby="hint">
+<p class="hint" id="hint"><small>กรอกหัวข้อภาษาไทยหรืออังกฤษ 2–62 ตัวอักษร</small></p>
+<button class="primary" id="submit" type="submit">สร้างคลิป</button><div id="form-error" role="alert"></div></form>
+</section>
+<section class="panel"><h2>ประวัติงาน</h2><p id="history-empty" class="muted">กำลังโหลด…</p><ol id="history" class="history"></ol><button id="more" hidden>โหลดเพิ่ม</button></section>
+</div>
+<section class="panel" id="preview"><h2>พรีวิวและดาวน์โหลด</h2><div id="empty">คลิปของคุณจะแสดงที่นี่<br>สร้างงานใหม่หรือเลือกจากประวัติ</div>
+<div id="job" hidden><div id="title"></div><div role="status"><p class="status"><span class="track" id="stage"></span><small id="percent"></small></p><progress id="progress" max="100" value="0"></progress><p class="muted" id="message"></p></div>
+<div id="ready" hidden><div id="warnings" class="warn"></div><video id="video" controls playsinline preload="metadata" aria-label="พรีวิวคลิปแนวตั้ง"></video>
+<div class="links"><a class="btn" id="mp4">ดาวน์โหลด MP4</a><a class="btn" id="srt">ซับ SRT</a><a class="btn" id="script">บท TXT</a><a class="btn" id="graphic">กราฟิก PNG</a></div>
+<details id="scene-details"><summary>อ่านบทและดาวน์โหลดภาพแต่ละฉาก</summary><ol id="scenes"></ol></details></div></div></section>
+</div><footer>ประวัติและไฟล์เก็บไว้บนเครื่องนี้ • ไม่มีการโพสต์อัตโนมัติ</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const statuses={queued:"รอคิว",running:"กำลังทำ",completed:"เสร็จ",failed:"ไม่สำเร็จ"};
+let selected=null, displayed=null, history=[], next=null, extra=[], pollBusy=false, historySignature="";
+async function api(url,opts){
+  const res=await fetch(url,{cache:"no-store",...opts});
+  const data=await res.json();
+  if(!res.ok) throw new Error(typeof data.detail==="string"?data.detail:"ระบบตอบกลับผิดพลาด");
+  return data;
+}
+const jobUrl=id=>"/api/jobs/"+encodeURIComponent(id);
+const file=(id,name)=>jobUrl(id)+"/files/"+name;
+function select(id){selected=id; $("ready").hidden=true; $("job").hidden=true; $("empty").hidden=false; if(displayed){$("video").removeAttribute("src");$("video").removeAttribute("poster");$("video").load();} displayed=null; renderHistory(); void refresh();}
+function renderHistory(){
+  const jobs=[...new Map([...history,...extra].map(j=>[j.id,j])).values()];
+  $("history-empty").hidden=jobs.length>0;
+  $("history-empty").textContent="ยังไม่มีงาน";
+  $("more").hidden=!next;
+  const signature=JSON.stringify([selected,jobs.map(j=>[j.id,j.state])]);
+  if(signature===historySignature)return;
+  historySignature=signature;
+  $("history").replaceChildren();
+  for(const j of jobs){
+    const li=document.createElement("li"), b=document.createElement("button"), name=document.createElement("span"), status=document.createElement("small");
+    name.textContent=j.topic;status.textContent=statuses[j.state];b.append(name,status);
+    b.type="button";b.setAttribute("aria-pressed",j.id===selected);b.title=new Date(j.created_at).toLocaleString("th-TH");
+    b.addEventListener("click",()=>{if(selected!==j.id)select(j.id);});
+    li.append(b);$("history").append(li);
+  }
+}
+function renderJob(j){
+  $("job").hidden=false;$("empty").hidden=true;
+  const r=j.result;
+  $("title").textContent=r?.title??j.topic;
+  $("stage").textContent=j.stage;$("percent").textContent=j.progress+"%";$("progress").value=j.progress;
+  $("message").textContent=r?j.message+" · "+r.duration+" วินาที · "+(r.voiced?"มีเสียงพากย์ไทย":"ไม่มีเสียงพากย์"):j.message;
+  $("ready").hidden=!r;
+  if(!r||displayed===j.id)return;
+  displayed=j.id;
+  $("warnings").textContent=r.warnings.join(" • ");
+  $("video").poster=file(j.id,"poster.png");$("video").src=file(j.id,"reel.mp4");
+  for(const [id,name] of Object.entries({mp4:"reel.mp4",srt:"reel.srt",script:"script.txt",graphic:"poster.png"}))
+    $(id).href=file(j.id,name)+"?download=true";
+  $("scene-details").open=false;$("scenes").replaceChildren();
+  r.scenes.forEach((s,i)=>{
+    const li=document.createElement("li"),link=document.createElement("a");
+    link.href=file(j.id,"scene"+(i+1)+".png")+"?download=true";link.textContent="ดาวน์โหลดภาพ";link.style.color="var(--mint)";
+    li.append(document.createTextNode(s.heading+" — "+s.line+" "),link);$("scenes").append(li);
+  });
+}
+async function refresh(){
+  if(pollBusy)return;
+  pollBusy=true;
+  const requested=selected;
+  try{
+    const [page,cfg]=await Promise.all([api("/api/jobs"),api("/api/config")]);
+    history=page.jobs;if(!extra.length)next=page.next;
+    $("gemini").textContent=cfg.gemini?"Gemini · ตั้งค่าแล้ว":"Gemini · บทสำรอง";
+    $("voice").textContent=cfg.voice?"eSpeak NG · พบเครื่องมือ":"เสียงพากย์ · ไม่พร้อม";
+    if(!selected&&history.length)selected=history[0].id;
+    renderHistory();
+    const id=selected;
+    const j=history.find(x=>x.id===id) || (id?await api(jobUrl(id)):null);
+    if(j&&id===selected)renderJob(j);
+  }catch(err){
+    if(!history.length){$("history-empty").hidden=false;$("history-empty").textContent="โหลดข้อมูลไม่ได้ กำลังลองใหม่";}
+  }finally{
+    pollBusy=false;
+    if(requested&&requested!==selected)void refresh();
+  }
+}
+$("more").addEventListener("click",async()=>{
+  if(!next)return;
+  $("more").disabled=true;
+  try{const page=await api("/api/jobs?before="+encodeURIComponent(next));extra.push(...page.jobs);next=page.next;renderHistory();}
+  catch(err){$("form-error").textContent=err.message;}
+  finally{$("more").disabled=false;}
+});
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();$("submit").disabled=true;$("form-error").textContent="";
+  try{const j=await api("/api/jobs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({topic:$("topic").value})});$("form").reset();select(j.id);renderJob(j);}
+  catch(err){$("form-error").textContent=err.message;}
+  finally{$("submit").disabled=false;}
+});
+void refresh();setInterval(refresh,1800);
+</script>
+</body>
+</html>
