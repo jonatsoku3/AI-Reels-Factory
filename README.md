@@ -1,4 +1,4 @@
-# ![AI Reels Factory — Short videos with Thai captions](docs/neon/cover.svg)
+# ![AI Reels Factory — Short videos with Thai captions](docs/neon/cover.svg?v=cinema1)
 
 Turn a short topic into a vertical video with Thai captions. Preview the result in a local dashboard and download the MP4, subtitles or individual scene images.
 
